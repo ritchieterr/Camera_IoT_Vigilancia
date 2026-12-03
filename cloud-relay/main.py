@@ -16,8 +16,9 @@ CAM_ID_REGEX = re.compile(r"^[a-zA-Z0-9_-]{1,32}$")
 
 CAM_TOKEN = os.getenv("CAM_TOKEN", "")
 NVR_TOKEN = os.getenv("NVR_TOKEN", "")
-MOBILE_USER = os.getenv("MOBILE_USER", "")
-MOBILE_PASS = os.getenv("MOBILE_PASS", "")
+MOBILE_USER = os.getenv("MOBILE_USER", "admin")
+MOBILE_PASS = os.getenv("MOBILE_PASS", "CAMBIA_ESTA_CONTRASENA")
+# Definir SESSION_SECRET en Render (Environment) para validar la cookie de /mobile
 SESSION_SECRET = os.getenv("SESSION_SECRET", "")
 SESSION_TTL = 43200  # 12 horas
 

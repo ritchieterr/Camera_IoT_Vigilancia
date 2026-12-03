@@ -20,11 +20,11 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 # ================= CONFIGURACIÓN =================
-RELAY_HOST = "camera-privserver.onrender.com"
+RELAY_HOST = "ritchieterr-iot.onrender.com"
 CLOUD_CAMERAS_API = f"https://{RELAY_HOST}/api/cameras"
 CLOUD_VIEWER_WSS = f"wss://{RELAY_HOST}/ws/viewer/{{cam_id}}"
 
-NVR_TOKEN = os.getenv("NVR_TOKEN", "")
+NVR_TOKEN = os.getenv("NVR_TOKEN", "PEGA_AQUI_TU_NVR_TOKEN")
 AUTH_HEADERS = {"X-API-Token": NVR_TOKEN}
 
 RECORDINGS_DIR = Path("recordings")
