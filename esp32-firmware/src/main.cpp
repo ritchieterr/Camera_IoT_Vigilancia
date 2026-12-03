@@ -6,12 +6,11 @@
 #include "mbedtls/base64.h"
 
 // ================= CONFIGURACIÓN =================
-// Nota ESP32-S3: usar una red Wi-Fi sin portal cautivo ni bloqueo de puertos salientes (443/WSS)
-#define CAMERA_ID "cam1"
-static const char *WIFI_SSID = "TU_WIFI_SSID";
-static const char *WIFI_PASS = "TU_WIFI_PASS";
+#define CAMERA_ID "CAM01"
+static const char *WIFI_SSID = "CONTRALORIA_OPB";
+static const char *WIFI_PASS = "OIC-2026";
 
-static const char *CAM_TOKEN = "PEGA_AQUI_TU_CAM_TOKEN";
+static const char *CAM_TOKEN = "xR9UKgGIjkXRcUs_0chQfAb9dYaLWLXAyVyksH_h3BY"; // PEGA_AQUI_TU_CAM_TOKEN
 
 static const char *RELAY_HOST = "ritchieterr-iot.onrender.com"; // Sin https:// ni rutas
 static const uint16_t RELAY_PORT = 443;
@@ -119,6 +118,14 @@ static bool initCamera()
         Serial.printf("[ERR] esp_camera_init falló: 0x%x\n", err);
         return false;
     }
+
+    sensor_t *s = esp_camera_sensor_get();
+    if (s != nullptr)
+    {
+        s->set_vflip(s, 1);   // Corrige imagen invertida verticalmente
+        s->set_hmirror(s, 1); // Corrige espejo horizontal (juntos = rotación 180°)
+    }
+
     return true;
 }
 
@@ -146,7 +153,6 @@ static void wakeRenderService()
     Serial.println("[RENDER] Verificando estado del servicio...");
     if (wakeClient.connect(RELAY_HOST, RELAY_PORT))
     {
-        // Configurar timeout después de conectar para evitar "setSocketOption(): fail on 0, errno: 9"
         wakeClient.setTimeout(15);
         wakeClient.printf("GET / HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n", RELAY_HOST);
         uint32_t start = millis();
@@ -172,7 +178,6 @@ static bool connectWebSocket()
         Serial.println("[WSS] Fallo de conexión TCP/TLS al host.");
         return false;
     }
-    // Configurar timeout después de conectar para evitar "setSocketOption(): fail on 0, errno: 9"
     tlsClient.setTimeout(10);
 
     uint8_t nonce[16];
